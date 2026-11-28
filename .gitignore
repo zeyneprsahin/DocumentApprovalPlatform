@@ -361,3 +361,19 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Document files
+storage/
+uploads/
+
+# Logs
+logs/
+*.log
+
+# Local configuration
+appsettings.Local.json 

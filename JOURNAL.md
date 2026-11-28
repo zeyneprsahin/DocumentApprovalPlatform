@@ -1,0 +1,2 @@
+Milestone -1-
+TR:Bugün projenin temel yapısını oluşturmaya başladım. İlk olarak Visual Studio üzerinden bir solution oluşturdum ve API, Application, Domain, Infrastructure, Worker, UnitTests ve IntegrationTests projelerini ekledim. Projenin daha düzenli ve geliştirilebilir olması için katmanlı mimari kullandım. Bu yapıların doğru çalışıp çalışmadığını kontrol etmek için ilk birim testlerini yazdım. Projenin geliştirme sürecini takip edebilmek için GitHub üzerinde bir repository oluşturdum. Uygulama adımlarını daha iyi anlamak için ChatGPT'den yardım aldım.
