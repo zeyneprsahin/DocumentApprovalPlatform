@@ -177,3 +177,22 @@ Rol bazlı kontrol, belge sahipliği ve onaycı atama kontrolleriyle desteklenec
 ### Sonuçlar
 
 Standart kimlik yönetimi bileşenlerinden yararlanılır. JWT anahtar yönetimi, token süresi ve istemci tarafındaki güvenli kullanım dikkatle yapılandırılmalıdır.
+
+## 7. Kaynak Bazlı Belge Yetkilendirmesi
+
+### Durum
+Kabul edildi.
+
+### Bağlam
+Rol bazlı yetkilendirme tek başına belge güvenliğini sağlamak için yeterli değildir.
+
+### Alternatifler
+- Rol bazlı yetkilendirme.
+- Belge bazlı onaycı ataması.
+- Organizasyon bazlı erişim kontrolü.
+
+### Karar
+DocumentAssignment ile belge bazlı onaycı ataması yapılacaktır. DocumentAccessService, belge sahipliğini, onaycı atamalarını ve güncel kullanıcı rollerini kontrol edecektir. Yetkisiz belge isteklerinde bilgi sızıntısını önlemek için HTTP 404 döndürülecektir.
+
+### Sonuçlar
+Belge erişim güvenliği artırılır ve onaycı yetkileri belge bazında yönetilir. Ek veritabanı sorguları performans maliyeti oluşturabilir. Yetkilendirme otomatik güvenlik testleriyle doğrulanmalıdır.

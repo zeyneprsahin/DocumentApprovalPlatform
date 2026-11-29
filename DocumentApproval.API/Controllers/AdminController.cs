@@ -94,7 +94,7 @@ public class AdminController : ControllerBase
         var user =
             await _userManager.FindByIdAsync(userId);
 
-        if (user == null)
+        if (user == null)  
             return NotFound();
 
         if (!await _userManager.IsInRoleAsync(

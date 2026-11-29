@@ -9,6 +9,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using DocumentApproval.Application.Interfaces;
+using DocumentApproval.Infrastructure.Storage;
+using DocumentApproval.Infrastructure.Services;
 
 namespace DocumentApproval.Infrastructure
 {
@@ -47,8 +50,18 @@ namespace DocumentApproval.Infrastructure
                     options.Lockout.DefaultLockoutTimeSpan =
                         TimeSpan.FromMinutes(15);
                 })
+
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
+
+            services.Configure<FileStorageSettings>(
+               configuration.GetSection("FileStorage"));
+
+            services.AddSingleton<IFileStorage, LocalFileStorage>();
+
+            services.AddScoped<
+                IDocumentAccessService,
+                DocumentAccessService>();
 
             return services;
         }

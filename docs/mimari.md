@@ -152,3 +152,18 @@ flowchart TD
     W1 --> FS
     W2 --> FS
 ```
+##  Dosya Yükleme ve Belge Yönetimi
+
+Dosyalar IFileStorage ve LocalFileStorage kullanılarak güvenli bir depolama dizininde saklanır. Yükleme sırasında dosya boyutu, boş dosya, uzantı, magic bytes ve depolama yolu kontrolleri yapılır. Dosyalara benzersiz GUID tabanlı isimler verilir.
+
+Belge, belge sürümü ve outbox kayıtları tek PostgreSQL transaction'ında kaydedilir. Yükleme işlemi HTTP 202 Accepted cevabı döndürür. Ayrıntılı dosya doğrulama ve işleme işlemleri Worker tarafından gerçekleştirilir.
+
+##  Kaynak Bazlı Yetkilendirme
+
+DocumentAccessService, kullanıcıların yalnızca yetkili oldukları belgelere erişmesini sağlar. DocumentAssignment, belge ve onaycı ilişkisini saklar. Yetkilendirme sırasında güncel kullanıcı rolleri ve belge atamaları kontrol edilir. Yetkisiz isteklere HTTP 404 döndürülür. Admin rolü tek başına belge indirme yetkisi sağlamaz.
+
+## Dosya Depolama Sınırlamaları
+
+Dosya sistemi PostgreSQL transaction'ına dahil olmadığından veritabanı hatalarında sahipsiz dosyalar oluşabilir. Kesin olarak geri alınan eşzamanlılık işlemlerinde dosya silinir, commit sonucunun belirsiz olduğu durumlarda ise korunur. Sahipsiz dosyaların temizlenmesi daha sonra ele alınacaktır.
+
+Maksimum dosya boyutu 10 MiB'dır. Bellek tabanlı yükleme, yoğun trafik altında kaynak tüketimini artırabilir. Yalnızca içerik doğrulaması başarılı olan belge sürümleri indirilebilir.

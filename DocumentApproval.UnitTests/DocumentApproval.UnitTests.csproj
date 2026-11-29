@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DocumentApproval.Application\DocumentApproval.Application.csproj" />
     <ProjectReference Include="..\DocumentApproval.Domain\DocumentApproval.Domain.csproj" />
+    <ProjectReference Include="..\DocumentApproval.Infrastructure\DocumentApproval.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -30,6 +30,9 @@ namespace DocumentApproval.Infrastructure.Persistence
         public DbSet<OutboxMessage> OutboxMessages
             => Set<OutboxMessage>();
 
+        public DbSet<DocumentAssignment> DocumentAssignments
+            => Set<DocumentAssignment>();
+
         protected override void OnModelCreating(
             ModelBuilder builder)
         {
@@ -129,6 +132,34 @@ namespace DocumentApproval.Infrastructure.Persistence
                     x.CreatedAtUtc
                 });
             });
+
+
+            builder.Entity<DocumentAssignment>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasIndex(x => new
+                {
+                    x.DocumentId,
+                    x.ApproverId
+                }).IsUnique();
+
+                entity.HasOne<Document>()
+                    .WithMany()
+                    .HasForeignKey(x => x.DocumentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne<ApplicationUser>()
+                    .WithMany()
+                    .HasForeignKey(x => x.ApproverId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne<ApplicationUser>()
+                    .WithMany()
+                    .HasForeignKey(x => x.AssignedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
         }
     }
 }
