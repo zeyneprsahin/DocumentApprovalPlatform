@@ -45,6 +45,9 @@ namespace DocumentApproval.UnitTests
                 () => document.Reject(""));
         }
 
+
+
+
         [Fact]
         public void NewVersion_ShouldResetApproval()
         {

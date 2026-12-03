@@ -9,6 +9,7 @@ using DocumentApproval.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using DocumentApproval.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);  
 
@@ -20,6 +21,8 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddInfrastructure(
     builder.Configuration);
+builder.Services.AddHostedService<
+    OutboxPublisherService>();
 
 var jwtSection =
     builder.Configuration.GetSection("Jwt");

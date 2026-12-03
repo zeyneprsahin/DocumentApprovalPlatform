@@ -32,6 +32,8 @@ namespace DocumentApproval.Infrastructure.Persistence
 
         public DbSet<DocumentAssignment> DocumentAssignments
             => Set<DocumentAssignment>();
+        public DbSet<ProcessingAttempt> ProcessingAttempts
+             => Set<ProcessingAttempt>();
 
         protected override void OnModelCreating(
             ModelBuilder builder)
@@ -159,6 +161,30 @@ namespace DocumentApproval.Infrastructure.Persistence
                     .HasForeignKey(x => x.AssignedById)
                     .OnDelete(DeleteBehavior.Restrict);
             });
+
+            builder.Entity<ProcessingAttempt>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasIndex(x => new
+                {
+                    x.DocumentVersionId,
+                    x.AttemptNumber
+                }).IsUnique();
+
+                entity.Property(x => x.ErrorCode)
+                    .HasMaxLength(200);
+
+                entity.Property(x => x.CorrelationId)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                entity.HasOne<DocumentVersion>()
+                    .WithMany()
+                    .HasForeignKey(x => x.DocumentVersionId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
 
         }
     }

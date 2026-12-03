@@ -125,5 +125,57 @@ namespace DocumentApproval.UnitTests
             Assert.Throws<InvalidOperationException>(
                 () => version.MarkAsProcessing());
         }
+
+        [Fact]
+        public void InterruptedProcessing_ShouldBeRecoverable()
+        {
+            var version = CreateVersion();
+
+            version.MarkAsProcessing();
+
+            version.RecoverInterruptedProcessing();
+
+            Assert.Equal(
+                ProcessingStatus.Pending,
+                version.ProcessingStatus);
+        }
+
+        [Fact]
+        public void CompletedVersion_CannotBeRecovered()
+        {
+            var version = CreateVersion();
+
+            version.MarkAsProcessing();
+
+            version.MarkAsCompleted(
+                new string('a', 64),
+                "application/pdf",
+                1024);
+
+            Assert.Throws<InvalidOperationException>(() =>
+                version.RecoverInterruptedProcessing());
+        }
+
+        [Fact]
+        public void RecoveredVersion_CanComplete()
+        {
+            var version = CreateVersion();
+
+            version.MarkAsProcessing();
+
+            version.RecoverInterruptedProcessing();
+
+            version.MarkAsProcessing();
+
+            version.MarkAsCompleted(
+                new string('b', 64),
+                "application/pdf",
+                1024);
+
+            Assert.Equal(
+                ProcessingStatus.Completed,
+                version.ProcessingStatus);
+        }
+
     }
 }

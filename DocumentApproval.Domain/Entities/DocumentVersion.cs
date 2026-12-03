@@ -128,5 +128,19 @@ namespace DocumentApproval.Domain.Entities
             ProcessingStatus = ProcessingStatus.Pending;
             ProcessedAtUtc = null;
         }
+
+        public void RecoverInterruptedProcessing()
+        {
+            if (ProcessingStatus != ProcessingStatus.Processing)
+            {
+                throw new InvalidOperationException(
+                    "Only interrupted processing can be recovered.");
+            }
+
+            ProcessingStatus = ProcessingStatus.Pending;
+            ProcessedAtUtc = null;
+        }
+
     }
+
 }

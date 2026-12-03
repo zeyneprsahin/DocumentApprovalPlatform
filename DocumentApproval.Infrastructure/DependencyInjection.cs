@@ -12,6 +12,8 @@ using Microsoft.Extensions.DependencyInjection;
 using DocumentApproval.Application.Interfaces;
 using DocumentApproval.Infrastructure.Storage;
 using DocumentApproval.Infrastructure.Services;
+using DocumentApproval.Infrastructure.Messaging;
+using DocumentApproval.Infrastructure.Processing;
 
 namespace DocumentApproval.Infrastructure
 {
@@ -62,6 +64,18 @@ namespace DocumentApproval.Infrastructure
             services.AddScoped<
                 IDocumentAccessService,
                 DocumentAccessService>();
+
+            services.Configure<RabbitMqSettings>(
+                 configuration.GetSection("RabbitMq"));
+ 
+            services.AddSingleton<
+                IMessagePublisher,
+                RabbitMqPublisher>();
+
+            services.AddScoped<
+                IDocumentProcessor,
+                DocumentProcessor>();
+
 
             return services;
         }

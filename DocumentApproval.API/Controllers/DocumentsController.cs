@@ -51,7 +51,7 @@ public class DocumentsController : ControllerBase
         User.FindFirstValue(
             ClaimTypes.NameIdentifier) ?? string.Empty;
 
-    // 1. Upload a new document
+    
 
     [HttpPost]
     [Authorize(Roles = Roles.Owner)]
@@ -151,7 +151,7 @@ public class DocumentsController : ControllerBase
             });
     }
 
-    // 2. List accessible documents
+   
 
     [HttpGet]
     public async Task<IActionResult> GetAll(
@@ -237,7 +237,6 @@ public class DocumentsController : ControllerBase
         });
     }
 
-    // 3. Document details
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(
@@ -285,7 +284,7 @@ public class DocumentsController : ControllerBase
         return Ok(response);
     }
 
-    // 4. Upload a new version
+   
 
     [HttpPost("{id:guid}/versions")]
     [Authorize(Roles = Roles.Owner)]
@@ -409,8 +408,7 @@ public class DocumentsController : ControllerBase
             });
     }
 
-    // 5. Query version processing status
-
+   
     [HttpGet("{id:guid}/versions/{versionNumber:int}/status")]
     public async Task<IActionResult> GetVersionStatus(
         Guid id,
@@ -444,8 +442,6 @@ public class DocumentsController : ControllerBase
 
         return Ok(MapVersion(version));
     }
-
-    // 6. Download an accessible document version
 
     [HttpGet("{id:guid}/versions/{versionNumber:int}/download")]
     public async Task<IActionResult> Download(
@@ -516,7 +512,7 @@ public class DocumentsController : ControllerBase
         }
     }
 
-    // Create an outbox message
+    // outbox message created
 
     private OutboxMessage CreateOutboxMessage(
         Guid documentId,
@@ -544,7 +540,7 @@ public class DocumentsController : ControllerBase
         };
     }
 
-    // Map entity to safe response DTO
+   
 
     private static DocumentVersionResponse MapVersion(
         DocumentVersion version)
